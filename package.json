@@ -4,6 +4,10 @@
   "description": "Mailvender for n8n: add and tag contacts, sign people up, stop emailing someone, start automations, send email, and trigger workflows on new contacts, unsubscribes, bounces and campaigns.",
   "license": "MIT",
   "homepage": "https://www.mailvender.com/docs/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbimbolaOO/n8n-nodes-mailvender.git"
+  },
   "keywords": [
     "n8n-community-node-package",
     "mailvender",
@@ -21,6 +25,7 @@
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
     "test": "n8n-node build && node --test test/*.test.js",
+    "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },
   "files": [

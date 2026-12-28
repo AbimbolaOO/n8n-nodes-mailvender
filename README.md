@@ -54,4 +54,11 @@ npm run lint    # n8n's own checks for community nodes
 npm run dev     # starts n8n at http://localhost:5678 with this node loaded
 ```
 
-Publishing to npm: bump `version` and `CHANGELOG.md`, then `npm publish` (needs an npm account; `prepublishOnly` runs n8n's checks).
+### Publishing
+
+n8n only verifies nodes that GitHub Actions published to npm with provenance (proof of which code a package was built from), so a plain `npm publish` is refused. `.github/workflows/publish.yml` publishes every version tag. Once:
+
+1. Push this folder to a **public** GitHub repository named `n8n-nodes-mailvender` (the address in `package.json`; npm refuses provenance when they differ or the repository is private).
+2. On npmjs.com make a granular access token that can publish, and add it in GitHub as the repository secret `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+
+First version: `git tag 0.1.0 && git push origin 0.1.0`. Later ones: `npm run release`, which asks for the version, updates the changelog and pushes the tag. When it's on npm, submit it in [n8n's Creator Portal](https://creators.n8n.io/nodes). Once the package exists, npm's Trusted Publisher setting can replace the token.
