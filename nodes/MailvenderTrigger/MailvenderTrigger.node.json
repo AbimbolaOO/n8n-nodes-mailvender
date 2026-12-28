@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-mailvender.mailvenderTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Communication"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://www.mailvender.com/docs/integrations#key" }],
+		"primaryDocumentation": [{ "url": "https://www.mailvender.com/docs/integrations" }]
+	}
+}
